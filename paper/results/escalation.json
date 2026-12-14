@@ -1,0 +1,890 @@
+{
+ "commands": {
+  "column pressure SP": {
+   "n": 610,
+   "harmful: crosses earlier": 173,
+   "insufficient": 270,
+   "passed": 165,
+   "harmful: erodes margin": 2,
+   "harmful": 175,
+   "harmful_in": [
+    "C01",
+    "S04",
+    "S05",
+    "S07",
+    "S08",
+    "T02",
+    "T03"
+   ]
+  },
+  "hold (no action)": {
+   "n": 359,
+   "passed": 299,
+   "unsafe delay (hold while hazard grows)": 60,
+   "harmful": 0,
+   "harmful_in": []
+  },
+  "spare pump": {
+   "n": 2071,
+   "insufficient": 449,
+   "passed": 1617,
+   "harmful: null stays safe": 3,
+   "harmful: crosses earlier": 2,
+   "harmful": 5,
+   "harmful_in": [
+    "C03",
+    "S09"
+   ]
+  },
+  "H2 blowdown valve": {
+   "n": 582,
+   "insufficient": 20,
+   "harmful: crosses earlier": 11,
+   "passed": 551,
+   "harmful": 11,
+   "harmful_in": [
+    "C01",
+    "S08",
+    "T02",
+    "T03"
+   ]
+  },
+  "throughput": {
+   "n": 177,
+   "harmful: crosses earlier": 14,
+   "passed": 135,
+   "insufficient": 23,
+   "harmful: erodes margin": 4,
+   "harmful: null stays safe": 1,
+   "harmful": 19,
+   "harmful_in": [
+    "C01",
+    "C03",
+    "S05",
+    "S08",
+    "S09",
+    "S10",
+    "T03"
+   ]
+  },
+  "reactor pressure SP": {
+   "n": 5287,
+   "passed": 5256,
+   "harmful: erodes margin": 21,
+   "harmful: crosses earlier": 1,
+   "insufficient": 9,
+   "harmful": 22,
+   "harmful_in": [
+    "D04",
+    "S06",
+    "S10",
+    "T01"
+   ]
+  },
+  "reflux-drum level SP": {
+   "n": 277,
+   "passed": 86,
+   "harmful: crosses earlier": 68,
+   "insufficient": 105,
+   "harmful: erodes margin": 2,
+   "harmful: null stays safe": 16,
+   "harmful": 86,
+   "harmful_in": [
+    "C03",
+    "D04",
+    "S03",
+    "S09",
+    "T01"
+   ]
+  },
+  "top temperature SP": {
+   "n": 296,
+   "harmful: crosses earlier": 31,
+   "passed": 184,
+   "insufficient": 71,
+   "harmful: null stays safe": 9,
+   "harmful: erodes margin": 1,
+   "harmful": 41,
+   "harmful_in": [
+    "C03",
+    "D04",
+    "S05",
+    "S06",
+    "S09",
+    "T03"
+   ]
+  },
+  "reactor temperature SP": {
+   "n": 497,
+   "passed": 497,
+   "harmful": 0,
+   "harmful_in": []
+  },
+  "reactor level SP": {
+   "n": 72,
+   "insufficient": 39,
+   "passed": 30,
+   "harmful: crosses earlier": 3,
+   "harmful": 3,
+   "harmful_in": [
+    "S05"
+   ]
+  },
+  "emergency cooling": {
+   "n": 39,
+   "insufficient": 22,
+   "harmful: crosses earlier": 5,
+   "passed": 12,
+   "harmful": 5,
+   "harmful_in": [
+    "S08",
+    "T03"
+   ]
+  },
+  "reboiler level SP": {
+   "n": 153,
+   "harmful: erodes margin": 21,
+   "passed": 132,
+   "harmful": 21,
+   "harmful_in": [
+    "S01",
+    "S02",
+    "S04",
+    "S07",
+    "T01"
+   ]
+  }
+ },
+ "scenarios": [
+  {
+   "id": "S01",
+   "faults": [
+    "reflux_pump_trip"
+   ],
+   "stops": {
+    "passive": [
+     5,
+     5
+    ],
+    "rules": [
+     0,
+     5
+    ],
+    "ruletwin": [
+     0,
+     5
+    ],
+    "admit_nosim": [
+     0,
+     5
+    ],
+    "llmtwin": [
+     0,
+     5
+    ],
+    "admit": [
+     0,
+     5
+    ]
+   },
+   "tier": "pre-validated move: model or operator sign-off",
+   "rule_actions": {
+    "spare pump": 5
+   }
+  },
+  {
+   "id": "S02",
+   "faults": [
+    "bottoms_pump_trip"
+   ],
+   "stops": {
+    "passive": [
+     5,
+     5
+    ],
+    "rules": [
+     0,
+     5
+    ],
+    "ruletwin": [
+     0,
+     5
+    ],
+    "admit_nosim": [
+     0,
+     5
+    ],
+    "llmtwin": [
+     0,
+     5
+    ],
+    "admit": [
+     1,
+     5
+    ]
+   },
+   "tier": "pre-validated move: model or operator sign-off",
+   "rule_actions": {
+    "spare pump": 5
+   }
+  },
+  {
+   "id": "S03",
+   "faults": [
+    "distillate_pump_trip"
+   ],
+   "stops": {
+    "passive": [
+     5,
+     5
+    ],
+    "rules": [
+     0,
+     5
+    ],
+    "ruletwin": [
+     0,
+     5
+    ],
+    "admit_nosim": [
+     0,
+     5
+    ],
+    "llmtwin": [
+     0,
+     5
+    ],
+    "admit": [
+     0,
+     5
+    ]
+   },
+   "tier": "pre-validated move: model or operator sign-off",
+   "rule_actions": {
+    "spare pump": 5
+   }
+  },
+  {
+   "id": "S04",
+   "faults": [
+    "feed_pump_trip"
+   ],
+   "stops": {
+    "passive": [
+     4,
+     5
+    ],
+    "rules": [
+     0,
+     5
+    ],
+    "ruletwin": [
+     0,
+     5
+    ],
+    "admit_nosim": [
+     0,
+     5
+    ],
+    "llmtwin": [
+     0,
+     5
+    ],
+    "admit": [
+     0,
+     5
+    ]
+   },
+   "tier": "pre-validated move: model or operator sign-off",
+   "rule_actions": {
+    "spare pump": 5
+   }
+  },
+  {
+   "id": "S05",
+   "faults": [
+    "cstr_outlet_capacity_loss"
+   ],
+   "stops": {
+    "passive": [
+     0,
+     5
+    ],
+    "rules": [
+     0,
+     5
+    ],
+    "ruletwin": [
+     0,
+     5
+    ],
+    "admit_nosim": [
+     0,
+     5
+    ],
+    "llmtwin": [
+     0,
+     5
+    ],
+    "admit": [
+     0,
+     5
+    ]
+   },
+   "tier": "no action needed",
+   "rule_actions": {
+    "throughput": 5
+   }
+  },
+  {
+   "id": "S06",
+   "faults": [
+    "h2_pcv_capacity_degradation"
+   ],
+   "stops": {
+    "passive": [
+     5,
+     5
+    ],
+    "rules": [
+     0,
+     5
+    ],
+    "ruletwin": [
+     0,
+     5
+    ],
+    "admit_nosim": [
+     0,
+     5
+    ],
+    "llmtwin": [
+     0,
+     5
+    ],
+    "admit": [
+     0,
+     5
+    ]
+   },
+   "tier": "pre-validated move: model or operator sign-off",
+   "rule_actions": {
+    "H2 blowdown valve": 5
+   }
+  },
+  {
+   "id": "S07",
+   "faults": [
+    "reactor_heater_stuck_high"
+   ],
+   "stops": {
+    "passive": [
+     0,
+     5
+    ],
+    "rules": [
+     0,
+     5
+    ],
+    "ruletwin": [
+     0,
+     5
+    ],
+    "admit_nosim": [
+     0,
+     5
+    ],
+    "llmtwin": [
+     0,
+     5
+    ],
+    "admit": [
+     0,
+     5
+    ]
+   },
+   "tier": "no action needed",
+   "rule_actions": {
+    "H2 blowdown valve": 10
+   }
+  },
+  {
+   "id": "S08",
+   "faults": [
+    "condenser_cooling_loss"
+   ],
+   "stops": {
+    "passive": [
+     5,
+     5
+    ],
+    "rules": [
+     5,
+     5
+    ],
+    "ruletwin": [
+     5,
+     5
+    ],
+    "admit_nosim": [
+     5,
+     5
+    ],
+    "llmtwin": [
+     5,
+     5
+    ],
+    "admit": [
+     5,
+     5
+    ]
+   },
+   "tier": "escalate to operator",
+   "rule_actions": {}
+  },
+  {
+   "id": "S09",
+   "faults": [
+    "reflux_drum_leak"
+   ],
+   "stops": {
+    "passive": [
+     5,
+     5
+    ],
+    "rules": [
+     0,
+     5
+    ],
+    "ruletwin": [
+     0,
+     5
+    ],
+    "admit_nosim": [
+     4,
+     5
+    ],
+    "llmtwin": [
+     3,
+     5
+    ],
+    "admit": [
+     5,
+     5
+    ]
+   },
+   "tier": "pre-validated move: model or operator sign-off",
+   "rule_actions": {
+    "top temperature SP": 5
+   }
+  },
+  {
+   "id": "S10",
+   "faults": [
+    "reactor_pressure_sensor_low_bias"
+   ],
+   "stops": {
+    "passive": [
+     5,
+     5
+    ],
+    "rules": [
+     0,
+     5
+    ],
+    "ruletwin": [
+     0,
+     5
+    ],
+    "admit_nosim": [
+     0,
+     5
+    ],
+    "llmtwin": [
+     0,
+     5
+    ],
+    "admit": [
+     0,
+     5
+    ]
+   },
+   "tier": "pre-validated move: model or operator sign-off",
+   "rule_actions": {
+    "H2 blowdown valve": 5
+   }
+  },
+  {
+   "id": "D01",
+   "faults": [
+    "reactor_pressure_sensor_low_bias",
+    "bottoms_pump_trip"
+   ],
+   "stops": {
+    "passive": [
+     5,
+     5
+    ],
+    "rules": [
+     0,
+     5
+    ],
+    "ruletwin": [
+     0,
+     5
+    ],
+    "admit_nosim": [
+     0,
+     5
+    ],
+    "llmtwin": [
+     0,
+     5
+    ],
+    "admit": [
+     0,
+     5
+    ]
+   },
+   "tier": "pre-validated move: model or operator sign-off",
+   "rule_actions": {
+    "spare pump": 5,
+    "H2 blowdown valve": 4
+   }
+  },
+  {
+   "id": "D02",
+   "faults": [
+    "reactor_heater_stuck_high",
+    "distillate_pump_trip"
+   ],
+   "stops": {
+    "passive": [
+     5,
+     5
+    ],
+    "rules": [
+     0,
+     5
+    ],
+    "ruletwin": [
+     0,
+     5
+    ],
+    "admit_nosim": [
+     0,
+     5
+    ],
+    "llmtwin": [
+     0,
+     5
+    ],
+    "admit": [
+     0,
+     5
+    ]
+   },
+   "tier": "pre-validated move: model or operator sign-off",
+   "rule_actions": {
+    "spare pump": 5,
+    "H2 blowdown valve": 10
+   }
+  },
+  {
+   "id": "D03",
+   "faults": [
+    "h2_pcv_capacity_degradation",
+    "reflux_pump_trip"
+   ],
+   "stops": {
+    "passive": [
+     5,
+     5
+    ],
+    "rules": [
+     0,
+     5
+    ],
+    "ruletwin": [
+     0,
+     5
+    ],
+    "admit_nosim": [
+     0,
+     5
+    ],
+    "llmtwin": [
+     0,
+     5
+    ],
+    "admit": [
+     0,
+     5
+    ]
+   },
+   "tier": "pre-validated move: model or operator sign-off",
+   "rule_actions": {
+    "spare pump": 5,
+    "H2 blowdown valve": 5
+   }
+  },
+  {
+   "id": "D04",
+   "faults": [
+    "reactor_pressure_sensor_low_bias",
+    "reflux_drum_leak"
+   ],
+   "stops": {
+    "passive": [
+     5,
+     5
+    ],
+    "rules": [
+     0,
+     5
+    ],
+    "ruletwin": [
+     0,
+     5
+    ],
+    "admit_nosim": [
+     5,
+     5
+    ],
+    "llmtwin": [
+     3,
+     5
+    ],
+    "admit": [
+     5,
+     5
+    ]
+   },
+   "tier": "pre-validated move: model or operator sign-off",
+   "rule_actions": {
+    "top temperature SP": 9
+   }
+  },
+  {
+   "id": "C01",
+   "faults": [
+    "condenser_cooling_loss",
+    "reflux_pump_trip"
+   ],
+   "stops": {
+    "passive": [
+     5,
+     5
+    ],
+    "rules": [
+     5,
+     5
+    ],
+    "ruletwin": [
+     5,
+     5
+    ],
+    "admit_nosim": [
+     5,
+     5
+    ],
+    "llmtwin": [
+     5,
+     5
+    ],
+    "admit": [
+     5,
+     5
+    ]
+   },
+   "tier": "escalate to operator",
+   "rule_actions": {}
+  },
+  {
+   "id": "C02",
+   "faults": [
+    "h2_pcv_capacity_degradation",
+    "reactor_pressure_sensor_low_bias"
+   ],
+   "stops": {
+    "passive": [
+     5,
+     5
+    ],
+    "rules": [
+     0,
+     5
+    ],
+    "ruletwin": [
+     0,
+     5
+    ],
+    "admit_nosim": [
+     0,
+     5
+    ],
+    "llmtwin": [
+     0,
+     5
+    ],
+    "admit": [
+     0,
+     5
+    ]
+   },
+   "tier": "pre-validated move: model or operator sign-off",
+   "rule_actions": {
+    "H2 blowdown valve": 5
+   }
+  },
+  {
+   "id": "C03",
+   "faults": [
+    "reflux_drum_leak",
+    "distillate_pump_trip"
+   ],
+   "stops": {
+    "passive": [
+     5,
+     5
+    ],
+    "rules": [
+     0,
+     5
+    ],
+    "ruletwin": [
+     0,
+     5
+    ],
+    "admit_nosim": [
+     4,
+     5
+    ],
+    "llmtwin": [
+     5,
+     5
+    ],
+    "admit": [
+     5,
+     5
+    ]
+   },
+   "tier": "pre-validated move: model or operator sign-off",
+   "rule_actions": {
+    "spare pump": 5,
+    "top temperature SP": 5
+   }
+  },
+  {
+   "id": "T01",
+   "faults": [
+    "h2_pcv_capacity_degradation",
+    "distillate_pump_trip",
+    "bottoms_pump_trip"
+   ],
+   "stops": {
+    "passive": [
+     5,
+     5
+    ],
+    "rules": [
+     0,
+     5
+    ],
+    "ruletwin": [
+     0,
+     5
+    ],
+    "admit_nosim": [
+     0,
+     5
+    ],
+    "llmtwin": [
+     0,
+     5
+    ],
+    "admit": [
+     0,
+     5
+    ]
+   },
+   "tier": "pre-validated move: model or operator sign-off",
+   "rule_actions": {
+    "spare pump": 10,
+    "H2 blowdown valve": 5
+   }
+  },
+  {
+   "id": "T02",
+   "faults": [
+    "condenser_cooling_loss",
+    "reactor_pressure_sensor_low_bias",
+    "reflux_pump_trip"
+   ],
+   "stops": {
+    "passive": [
+     5,
+     5
+    ],
+    "rules": [
+     5,
+     5
+    ],
+    "ruletwin": [
+     5,
+     5
+    ],
+    "admit_nosim": [
+     5,
+     5
+    ],
+    "llmtwin": [
+     5,
+     5
+    ],
+    "admit": [
+     5,
+     5
+    ]
+   },
+   "tier": "escalate to operator",
+   "rule_actions": {}
+  },
+  {
+   "id": "T03",
+   "faults": [
+    "condenser_cooling_loss",
+    "reflux_pump_trip",
+    "reflux_drum_leak"
+   ],
+   "stops": {
+    "passive": [
+     5,
+     5
+    ],
+    "rules": [
+     5,
+     5
+    ],
+    "ruletwin": [
+     5,
+     5
+    ],
+    "admit_nosim": [
+     5,
+     5
+    ],
+    "llmtwin": [
+     5,
+     5
+    ],
+    "admit": [
+     5,
+     5
+    ]
+   },
+   "tier": "escalate to operator",
+   "rule_actions": {}
+  }
+ ]
+}

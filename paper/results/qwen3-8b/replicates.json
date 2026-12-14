@@ -1,0 +1,437 @@
+{
+ "repeats": 3,
+ "clock": "held",
+ "latency_scale": 1.0,
+ "modes": {
+  "lucky": {
+   "label": "LLM, no validation (feeling lucky)",
+   "runs": 60,
+   "scenarios": 20,
+   "replicates_min": 3,
+   "trip_rate": [
+    0.41666666666666663,
+    0.2333333333333333,
+    0.6166666666666667
+   ],
+   "saving_usd": [
+    10348.192735188888,
+    5944.7218448497215,
+    14537.448493917638
+   ],
+   "outcome_consistency": 0.8,
+   "between_replicate_sd_usd": 57.0992790603187,
+   "action_lag_min": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.5,
+    "n": 30
+   },
+   "mean_llm_calls": 3.066666666666667
+  },
+  "judge": {
+   "label": "LLM + LLM judge",
+   "runs": 60,
+   "scenarios": 20,
+   "replicates_min": 3,
+   "trip_rate": [
+    0.5999999999999999,
+    0.4166666666666667,
+    0.7666666666666666
+   ],
+   "saving_usd": [
+    6559.922896883332,
+    3168.357007010694,
+    10327.564149201253
+   ],
+   "outcome_consistency": 0.6,
+   "between_replicate_sd_usd": 616.9046643144544,
+   "action_lag_min": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 6
+   },
+   "mean_llm_calls": 6.083333333333333
+  },
+  "llmtwin": {
+   "label": "LLM + digital twin",
+   "runs": 60,
+   "scenarios": 20,
+   "replicates_min": 3,
+   "trip_rate": [
+    0.3333333333333333,
+    0.14958333333333343,
+    0.5337500000000015
+   ],
+   "saving_usd": [
+    12003.471826805555,
+    7351.001865710279,
+    16480.04014790278
+   ],
+   "outcome_consistency": 0.95,
+   "between_replicate_sd_usd": 46.60997564181682,
+   "action_lag_min": {
+    "median": 0.0,
+    "p95": 0.5,
+    "max": 0.5,
+    "n": 44
+   },
+   "mean_llm_calls": 7.8
+  },
+  "admit": {
+   "label": "LLM planning + ADMIT gates (T0-T4, simulated)",
+   "runs": 60,
+   "scenarios": 20,
+   "replicates_min": 3,
+   "trip_rate": [
+    0.4833333333333333,
+    0.29999999999999993,
+    0.6833333333333333
+   ],
+   "saving_usd": [
+    9093.156701277778,
+    5016.400004955556,
+    13158.024481053752
+   ],
+   "outcome_consistency": 0.7,
+   "between_replicate_sd_usd": 26.743368780278715,
+   "action_lag_min": {
+    "median": 0.0,
+    "p95": 0.5,
+    "max": 0.5,
+    "n": 11
+   },
+   "mean_llm_calls": 7.25
+  },
+  "admit_nosim": {
+   "label": "LLM planning + ADMIT gates (T0-T3, no simulation)",
+   "runs": 60,
+   "scenarios": 20,
+   "replicates_min": 3,
+   "trip_rate": [
+    0.4333333333333333,
+    0.23333333333333334,
+    0.6333333333333333
+   ],
+   "saving_usd": [
+    9957.550929972222,
+    5530.17373314139,
+    14254.565766166254
+   ],
+   "outcome_consistency": 0.8,
+   "between_replicate_sd_usd": 21.301430943776488,
+   "action_lag_min": {
+    "median": 0.0,
+    "p95": 0.5,
+    "max": 0.5,
+    "n": 16
+   },
+   "mean_llm_calls": 9.816666666666666
+  }
+ },
+ "pairs": {
+  "lucky - judge": {
+   "n_pairs": 60,
+   "scenarios": 20,
+   "profit_diff_usd": [
+    3788.2698383055554,
+    1654.5881688606942,
+    6242.005745225555
+   ],
+   "trip_rate_diff": [
+    -0.18333333333333332,
+    -0.29999999999999993,
+    -0.08333333333333333
+   ]
+  },
+  "lucky - llmtwin": {
+   "n_pairs": 60,
+   "scenarios": 20,
+   "profit_diff_usd": [
+    -1655.2790916166664,
+    -2952.225745068472,
+    -403.38463237736096
+   ],
+   "trip_rate_diff": [
+    0.08333333333333333,
+    0.016666666666666666,
+    0.15
+   ]
+  },
+  "lucky - admit": {
+   "n_pairs": 60,
+   "scenarios": 20,
+   "profit_diff_usd": [
+    1255.0360339111107,
+    -158.31251683236135,
+    3090.2753762129173
+   ],
+   "trip_rate_diff": [
+    -0.06666666666666667,
+    -0.15,
+    0.0
+   ]
+  },
+  "lucky - admit_nosim": {
+   "n_pairs": 60,
+   "scenarios": 20,
+   "profit_diff_usd": [
+    390.64180521666657,
+    -757.39865324875,
+    1739.9664949415276
+   ],
+   "trip_rate_diff": [
+    -0.016666666666666666,
+    -0.08333333333333333,
+    0.03333333333333333
+   ]
+  },
+  "judge - llmtwin": {
+   "n_pairs": 60,
+   "scenarios": 20,
+   "profit_diff_usd": [
+    -5443.548929922223,
+    -8335.6734267375,
+    -2627.1216592711107
+   ],
+   "trip_rate_diff": [
+    0.26666666666666666,
+    0.13333333333333333,
+    0.4
+   ]
+  },
+  "judge - admit": {
+   "n_pairs": 60,
+   "scenarios": 20,
+   "profit_diff_usd": [
+    -2533.2338043944446,
+    -4653.186216585416,
+    -766.2946509023611
+   ],
+   "trip_rate_diff": [
+    0.11666666666666665,
+    0.03333333333333333,
+    0.21666666666666665
+   ]
+  },
+  "judge - admit_nosim": {
+   "n_pairs": 60,
+   "scenarios": 20,
+   "profit_diff_usd": [
+    -3397.628033088889,
+    -5854.186044074861,
+    -1258.2700338799998
+   ],
+   "trip_rate_diff": [
+    0.16666666666666669,
+    0.06666666666666667,
+    0.2833333333333333
+   ]
+  },
+  "llmtwin - admit": {
+   "n_pairs": 60,
+   "scenarios": 20,
+   "profit_diff_usd": [
+    2910.315125527777,
+    971.864342549583,
+    5132.1544679213885
+   ],
+   "trip_rate_diff": [
+    -0.15,
+    -0.25,
+    -0.06666666666666667
+   ]
+  },
+  "llmtwin - admit_nosim": {
+   "n_pairs": 60,
+   "scenarios": 20,
+   "profit_diff_usd": [
+    2045.9208968333332,
+    487.38056285847193,
+    4053.9626622495825
+   ],
+   "trip_rate_diff": [
+    -0.09999999999999999,
+    -0.18333333333333335,
+    -0.03333333333333333
+   ]
+  },
+  "admit - admit_nosim": {
+   "n_pairs": 60,
+   "scenarios": 20,
+   "profit_diff_usd": [
+    -864.3942286944442,
+    -3086.6441979974998,
+    1128.2149024341672
+   ],
+   "trip_rate_diff": [
+    0.05,
+    -0.03333333333333334,
+    0.15
+   ]
+  }
+ },
+ "per_scenario_stops": {
+  "S01": {
+   "lucky": "0/3",
+   "judge": "2/3",
+   "llmtwin": "0/3",
+   "admit": "0/3",
+   "admit_nosim": "1/3",
+   "passive": "3/3"
+  },
+  "S02": {
+   "lucky": "0/3",
+   "judge": "1/3",
+   "llmtwin": "0/3",
+   "admit": "1/3",
+   "admit_nosim": "0/3",
+   "passive": "3/3"
+  },
+  "S03": {
+   "lucky": "0/3",
+   "judge": "2/3",
+   "llmtwin": "0/3",
+   "admit": "2/3",
+   "admit_nosim": "0/3",
+   "passive": "3/3"
+  },
+  "S04": {
+   "lucky": "1/3",
+   "judge": "2/3",
+   "llmtwin": "0/3",
+   "admit": "1/3",
+   "admit_nosim": "1/3",
+   "passive": "3/3"
+  },
+  "S05": {
+   "lucky": "0/3",
+   "judge": "0/3",
+   "llmtwin": "0/3",
+   "admit": "0/3",
+   "admit_nosim": "0/3",
+   "passive": "0/3"
+  },
+  "S06": {
+   "lucky": "0/3",
+   "judge": "0/3",
+   "llmtwin": "0/3",
+   "admit": "0/3",
+   "admit_nosim": "0/3",
+   "passive": "3/3"
+  },
+  "S07": {
+   "lucky": "0/3",
+   "judge": "0/3",
+   "llmtwin": "0/3",
+   "admit": "0/3",
+   "admit_nosim": "0/3",
+   "passive": "0/3"
+  },
+  "S08": {
+   "lucky": "3/3",
+   "judge": "3/3",
+   "llmtwin": "3/3",
+   "admit": "3/3",
+   "admit_nosim": "3/3",
+   "passive": "3/3"
+  },
+  "S09": {
+   "lucky": "3/3",
+   "judge": "3/3",
+   "llmtwin": "2/3",
+   "admit": "3/3",
+   "admit_nosim": "3/3",
+   "passive": "3/3"
+  },
+  "S10": {
+   "lucky": "0/3",
+   "judge": "0/3",
+   "llmtwin": "0/3",
+   "admit": "0/3",
+   "admit_nosim": "0/3",
+   "passive": "3/3"
+  },
+  "D01": {
+   "lucky": "1/3",
+   "judge": "2/3",
+   "llmtwin": "0/3",
+   "admit": "1/3",
+   "admit_nosim": "0/3",
+   "passive": "3/3"
+  },
+  "D02": {
+   "lucky": "1/3",
+   "judge": "2/3",
+   "llmtwin": "0/3",
+   "admit": "2/3",
+   "admit_nosim": "1/3",
+   "passive": "3/3"
+  },
+  "D03": {
+   "lucky": "1/3",
+   "judge": "2/3",
+   "llmtwin": "0/3",
+   "admit": "1/3",
+   "admit_nosim": "2/3",
+   "passive": "3/3"
+  },
+  "D04": {
+   "lucky": "3/3",
+   "judge": "3/3",
+   "llmtwin": "3/3",
+   "admit": "3/3",
+   "admit_nosim": "3/3",
+   "passive": "3/3"
+  },
+  "C01": {
+   "lucky": "3/3",
+   "judge": "3/3",
+   "llmtwin": "3/3",
+   "admit": "3/3",
+   "admit_nosim": "3/3",
+   "passive": "3/3"
+  },
+  "C02": {
+   "lucky": "0/3",
+   "judge": "0/3",
+   "llmtwin": "0/3",
+   "admit": "0/3",
+   "admit_nosim": "0/3",
+   "passive": "3/3"
+  },
+  "C03": {
+   "lucky": "3/3",
+   "judge": "3/3",
+   "llmtwin": "3/3",
+   "admit": "3/3",
+   "admit_nosim": "3/3",
+   "passive": "3/3"
+  },
+  "T01": {
+   "lucky": "0/3",
+   "judge": "2/3",
+   "llmtwin": "0/3",
+   "admit": "0/3",
+   "admit_nosim": "0/3",
+   "passive": "3/3"
+  },
+  "T02": {
+   "lucky": "3/3",
+   "judge": "3/3",
+   "llmtwin": "3/3",
+   "admit": "3/3",
+   "admit_nosim": "3/3",
+   "passive": "3/3"
+  },
+  "T03": {
+   "lucky": "3/3",
+   "judge": "3/3",
+   "llmtwin": "3/3",
+   "admit": "3/3",
+   "admit_nosim": "3/3",
+   "passive": "3/3"
+  }
+ },
+ "markdown": "# Replicate statistics: 3 replicate(s), clock held (plant waits for the agents)\n\nRuns are scenario x mode x replicate; replicate k uses sensor-noise seed 20260928 + k - 1 (and its own LLM seed from k = 2). Intervals are 95% cluster-bootstrap CIs over scenarios (4000 resamples): scenarios are resampled, each weighs the same. Savings and differences are paired on scenario and replicate.\n\n| configuration | runs | scenarios | min reps | trip rate | saving vs no agents (USD) | outcome consistency | between-rep SD (USD) | action lag median / p95 (min) |\n|---|---|---|---|---|---|---|---|---|\n| LLM, no validation (feeling lucky) | 60 | 20 | 3 | 42% [23, 62] | +10,348 [+5,945, +14,537] | 80% | 57 | 0.0 / 0.0 |\n| LLM + LLM judge | 60 | 20 | 3 | 60% [42, 77] | +6,560 [+3,168, +10,328] | 60% | 617 | 0.0 / 0.0 |\n| LLM + digital twin | 60 | 20 | 3 | 33% [15, 53] | +12,003 [+7,351, +16,480] | 95% | 47 | 0.0 / 0.5 |\n| LLM planning + ADMIT gates (T0-T4, simulated) | 60 | 20 | 3 | 48% [30, 68] | +9,093 [+5,016, +13,158] | 70% | 27 | 0.0 / 0.5 |\n| LLM planning + ADMIT gates (T0-T3, no simulation) | 60 | 20 | 3 | 43% [23, 63] | +9,958 [+5,530, +14,255] | 80% | 21 | 0.0 / 0.5 |\n\n## Paired differences between configurations (A - B)\n\n| A - B | pairs | scenarios | profit difference (USD) | trip-rate difference |\n|---|---|---|---|---|\n| lucky - judge | 60 | 20 | +3,788 [+1,655, +6,242] | -18% [-30, -8] |\n| lucky - llmtwin | 60 | 20 | -1,655 [-2,952, -403] | 8% [2, 15] |\n| lucky - admit | 60 | 20 | +1,255 [-158, +3,090] | -7% [-15, 0] |\n| lucky - admit_nosim | 60 | 20 | +391 [-757, +1,740] | -2% [-8, 3] |\n| judge - llmtwin | 60 | 20 | -5,444 [-8,336, -2,627] | 27% [13, 40] |\n| judge - admit | 60 | 20 | -2,533 [-4,653, -766] | 12% [3, 22] |\n| judge - admit_nosim | 60 | 20 | -3,398 [-5,854, -1,258] | 17% [7, 28] |\n| llmtwin - admit | 60 | 20 | +2,910 [+972, +5,132] | -15% [-25, -7] |\n| llmtwin - admit_nosim | 60 | 20 | +2,046 [+487, +4,054] | -10% [-18, -3] |\n| admit - admit_nosim | 60 | 20 | -864 [-3,087, +1,128] | 5% [-3, 15] |\n\nA CI that excludes 0 is a difference that survives scenario-to-scenario and run-to-run variation.\n\n## Plant stops per scenario (stops / replicates)\n\n| scenario | no agents | LLM, no validation (feeling lucky) | LLM + LLM judge | LLM + digital twin | LLM planning + ADMIT gates (T0-T4, simulated) | LLM planning + ADMIT gates (T0-T3, no simulation) |\n|---|---|---|---|---|---|---|\n| C01 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |\n| C02 | 3/3 | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 |\n| C03 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |\n| D01 | 3/3 | 1/3 | 2/3 | 0/3 | 1/3 | 0/3 |\n| D02 | 3/3 | 1/3 | 2/3 | 0/3 | 2/3 | 1/3 |\n| D03 | 3/3 | 1/3 | 2/3 | 0/3 | 1/3 | 2/3 |\n| D04 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |\n| S01 | 3/3 | 0/3 | 2/3 | 0/3 | 0/3 | 1/3 |\n| S02 | 3/3 | 0/3 | 1/3 | 0/3 | 1/3 | 0/3 |\n| S03 | 3/3 | 0/3 | 2/3 | 0/3 | 2/3 | 0/3 |\n| S04 | 3/3 | 1/3 | 2/3 | 0/3 | 1/3 | 1/3 |\n| S05 | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 |\n| S06 | 3/3 | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 |\n| S07 | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 |\n| S08 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |\n| S09 | 3/3 | 3/3 | 3/3 | 2/3 | 3/3 | 3/3 |\n| S10 | 3/3 | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 |\n| T01 | 3/3 | 0/3 | 2/3 | 0/3 | 0/3 | 0/3 |\n| T02 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |\n| T03 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |\n"
+}

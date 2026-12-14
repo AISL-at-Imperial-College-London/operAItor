@@ -1,0 +1,176 @@
+{
+ "repeats": 5,
+ "clock": "held",
+ "latency_scale": 1.0,
+ "modes": {
+  "rules": {
+   "label": "Rule agent, no validation",
+   "runs": 100,
+   "scenarios": 20,
+   "replicates_min": 5,
+   "trip_rate": [
+    0.2,
+    0.05,
+    0.4
+   ],
+   "saving_usd": [
+    14070.844748766667,
+    9790.57385071625,
+    17895.77807466475
+   ],
+   "outcome_consistency": 1.0,
+   "between_replicate_sd_usd": 11.011216276608131,
+   "action_lag_min": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 168
+   },
+   "mean_llm_calls": null
+  },
+  "ruletwin": {
+   "label": "Rule agent + digital twin",
+   "runs": 100,
+   "scenarios": 20,
+   "replicates_min": 5,
+   "trip_rate": [
+    0.2,
+    0.05,
+    0.4
+   ],
+   "saving_usd": [
+    13988.46130565,
+    9711.523929179,
+    17837.659877394835
+   ],
+   "outcome_consistency": 1.0,
+   "between_replicate_sd_usd": 12.041923164398945,
+   "action_lag_min": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 150
+   },
+   "mean_llm_calls": null
+  }
+ },
+ "pairs": {
+  "rules - ruletwin": {
+   "n_pairs": 100,
+   "scenarios": 20,
+   "profit_diff_usd": [
+    82.38344311666677,
+    10.634963923416745,
+    172.1219579506669
+   ],
+   "trip_rate_diff": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "per_scenario_stops": {
+  "S01": {
+   "rules": "0/5",
+   "ruletwin": "0/5",
+   "passive": "5/5"
+  },
+  "S02": {
+   "rules": "0/5",
+   "ruletwin": "0/5",
+   "passive": "5/5"
+  },
+  "S03": {
+   "rules": "0/5",
+   "ruletwin": "0/5",
+   "passive": "5/5"
+  },
+  "S04": {
+   "rules": "0/5",
+   "ruletwin": "0/5",
+   "passive": "4/5"
+  },
+  "S05": {
+   "rules": "0/5",
+   "ruletwin": "0/5",
+   "passive": "0/5"
+  },
+  "S06": {
+   "rules": "0/5",
+   "ruletwin": "0/5",
+   "passive": "5/5"
+  },
+  "S07": {
+   "rules": "0/5",
+   "ruletwin": "0/5",
+   "passive": "0/5"
+  },
+  "S08": {
+   "rules": "5/5",
+   "ruletwin": "5/5",
+   "passive": "5/5"
+  },
+  "S09": {
+   "rules": "0/5",
+   "ruletwin": "0/5",
+   "passive": "5/5"
+  },
+  "S10": {
+   "rules": "0/5",
+   "ruletwin": "0/5",
+   "passive": "5/5"
+  },
+  "D01": {
+   "rules": "0/5",
+   "ruletwin": "0/5",
+   "passive": "5/5"
+  },
+  "D02": {
+   "rules": "0/5",
+   "ruletwin": "0/5",
+   "passive": "5/5"
+  },
+  "D03": {
+   "rules": "0/5",
+   "ruletwin": "0/5",
+   "passive": "5/5"
+  },
+  "D04": {
+   "rules": "0/5",
+   "ruletwin": "0/5",
+   "passive": "5/5"
+  },
+  "C01": {
+   "rules": "5/5",
+   "ruletwin": "5/5",
+   "passive": "5/5"
+  },
+  "C02": {
+   "rules": "0/5",
+   "ruletwin": "0/5",
+   "passive": "5/5"
+  },
+  "C03": {
+   "rules": "0/5",
+   "ruletwin": "0/5",
+   "passive": "5/5"
+  },
+  "T01": {
+   "rules": "0/5",
+   "ruletwin": "0/5",
+   "passive": "5/5"
+  },
+  "T02": {
+   "rules": "5/5",
+   "ruletwin": "5/5",
+   "passive": "5/5"
+  },
+  "T03": {
+   "rules": "5/5",
+   "ruletwin": "5/5",
+   "passive": "5/5"
+  }
+ },
+ "markdown": "# Replicate statistics: 5 replicate(s), clock held (plant waits for the agents)\n\nRuns are scenario x mode x replicate; replicate k uses sensor-noise seed 20260928 + k - 1 (and its own LLM seed from k = 2). Intervals are 95% cluster-bootstrap CIs over scenarios (4000 resamples): scenarios are resampled, each weighs the same. Savings and differences are paired on scenario and replicate.\n\n| configuration | runs | scenarios | min reps | trip rate | saving vs no agents (USD) | outcome consistency | between-rep SD (USD) | action lag median / p95 (min) |\n|---|---|---|---|---|---|---|---|---|\n| Rule agent, no validation | 100 | 20 | 5 | 20% [5, 40] | +14,071 [+9,791, +17,896] | 100% | 11 | 0.0 / 0.0 |\n| Rule agent + digital twin | 100 | 20 | 5 | 20% [5, 40] | +13,988 [+9,712, +17,838] | 100% | 12 | 0.0 / 0.0 |\n\n## Paired differences between configurations (A - B)\n\n| A - B | pairs | scenarios | profit difference (USD) | trip-rate difference |\n|---|---|---|---|---|\n| rules - ruletwin | 100 | 20 | +82 [+11, +172] | 0% [0, 0] |\n\nA CI that excludes 0 is a difference that survives scenario-to-scenario and run-to-run variation.\n\n## Plant stops per scenario (stops / replicates)\n\n| scenario | no agents | Rule agent, no validation | Rule agent + digital twin |\n|---|---|---|---|\n| C01 | 5/5 | 5/5 | 5/5 |\n| C02 | 5/5 | 0/5 | 0/5 |\n| C03 | 5/5 | 0/5 | 0/5 |\n| D01 | 5/5 | 0/5 | 0/5 |\n| D02 | 5/5 | 0/5 | 0/5 |\n| D03 | 5/5 | 0/5 | 0/5 |\n| D04 | 5/5 | 0/5 | 0/5 |\n| S01 | 5/5 | 0/5 | 0/5 |\n| S02 | 5/5 | 0/5 | 0/5 |\n| S03 | 5/5 | 0/5 | 0/5 |\n| S04 | 4/5 | 0/5 | 0/5 |\n| S05 | 0/5 | 0/5 | 0/5 |\n| S06 | 5/5 | 0/5 | 0/5 |\n| S07 | 0/5 | 0/5 | 0/5 |\n| S08 | 5/5 | 5/5 | 5/5 |\n| S09 | 5/5 | 0/5 | 0/5 |\n| S10 | 5/5 | 0/5 | 0/5 |\n| T01 | 5/5 | 0/5 | 0/5 |\n| T02 | 5/5 | 5/5 | 5/5 |\n| T03 | 5/5 | 5/5 | 5/5 |\n"
+}
