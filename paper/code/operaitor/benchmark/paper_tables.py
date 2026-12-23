@@ -154,7 +154,8 @@ def tab_replicates() -> None:
     write("tab_rev_replicates.tex", "\n".join([
         "\\begin{table*}[t]", "\\centering",
         "\\caption{Replicated campaign. Replicate $k$ repeats every scenario with sensor-noise seed $20260928+k-1$ "
-        "and, for $k\\geq2$, a new LLM sampling seed; replicate 1 is the original campaign. Plant stops are out of "
+        "and, for $k\\geq2$, a new LLM sampling seed; replicate 1 is the original campaign (the rule-based agent, not in the original "
+        "campaign, was run for all five). Plant stops are out of "
         "20 scenarios and savings are summed over the 20 scenarios relative to the no-agent run of the same "
         "replicate, both as means over replicates with 95\\% scenario-cluster bootstrap intervals. Consistency is "
         "the share of scenarios with the same outcome (stop or no stop) in every replicate.}",
@@ -242,7 +243,9 @@ def tab_realtime() -> None:
         "$s\\times$, the plant advances $s$ seconds for every second of agent wall time (LLM calls, validation and "
         "twin rollouts), emulating slower inference or computing hardware. Lag is the plant time between the "
         "observation a decision is based on and the application of the action (median / 95th percentile). Plant "
-        "stops are out of 20 scenarios (means over replicates) for the paused and real-time clocks; $\\Delta$ "
+        "stops are out of 20 scenarios (means over replicates) for the paused and real-time clocks, from the three "
+        "replicates run at real time, so the paused values differ slightly from the five-replicate means of "
+        "Table~\\ref{tab:replicates}; $\\Delta$ "
         "saving is real time minus paused, paired on scenario and replicate (k\\$ over 20 scenarios, 95\\% "
         "scenario-cluster bootstrap interval).}",
         "\\label{tab:realtime}", "\\small", "\\setlength{\\tabcolsep}{4pt}",
@@ -380,20 +383,29 @@ def tab_escalation() -> None:
     crow = []
     for name, c in sorted(d["commands"].items(), key=lambda kv: -kv[1]["n"]):
         h = c.get("harmful", 0)
-        crow.append(f"{name} & {c['n']} & {100 * h / c['n']:.0f}\\\\")
+        pct = 100 * h / c["n"]
+        where = ", ".join(c.get("harmful_in", [])) or "--"
+        key = "".join(ch for ch in name if ch.isalpha())
+        macro("esc" + key + "n", f"{c['n']:,}")
+        macro("esc" + key + "h", str(h))
+        macro("esc" + key + "pct", f"{pct:.0f}")
+        crow.append(f"{name} & {c['n']} & {h} & {pct:.1f} & {where}\\\\")
     write("tab_rev_escalation.tex", "\n".join([
         "\\begin{table*}[t]", "\\centering",
         "\\caption{Automation authority without a reliable process model. Top: scenarios grouped by the least "
         "model-dependent policy that avoided plant stops in every replicate (rule-based agent, five replicates; "
         "GPT-5 nano with ADMIT T0--T3, digital twin and ADMIT T0--T4, five replicates). Bottom: single-command "
-        "proposals screened by the ADMIT T4 consequence check across all campaigns, and the share it judged "
-        "harmful (a stop earlier than, or where, doing nothing would not).}",
+        "proposals screened by the ADMIT T4 consequence check across all campaigns (all models and replicates), the "
+        "number and share it judged harmful (a stop earlier than doing nothing, a stop where doing nothing has "
+        "none, or a loss of safety margin with no hazard to justify it), and the scenarios where it did so. A "
+        "scenario's moves count as automatable without a model only if they belong to classes never judged "
+        "harmful.}",
         "\\label{tab:escalation}", "\\footnotesize", "\\setlength{\\tabcolsep}{4pt}",
         "\\begin{tabular}{@{}p{0.30\\linewidth}rp{0.22\\linewidth}p{0.38\\linewidth}@{}}", "\\toprule",
         "Authority & $n$ & Scenarios & Faults\\\\", "\\midrule", *rows, "\\bottomrule", "\\end{tabular}",
         "\\par\\medskip",
-        "\\begin{tabular}{@{}lrr@{}}", "\\toprule",
-        "Command class & T4 checks & Judged harmful [\\%]\\\\", "\\midrule", *crow, "\\bottomrule", "\\end{tabular}",
+        "\\begin{tabular}{@{}lrrrl@{}}", "\\toprule",
+        "Command class & T4 checks & Harmful & Harmful [\\%] & Scenarios where harmful\\\\", "\\midrule", *crow, "\\bottomrule", "\\end{tabular}",
         "\\end{table*}", ""]))
 
 
